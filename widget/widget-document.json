@@ -1,0 +1,828 @@
+{
+  "type": "APL",
+  "version": "2024.3",
+  "theme": "dark",
+  "extensions": [
+    {
+      "name": "DataStore",
+      "uri": "alexaext:datastore:10"
+    }
+  ],
+  "settings": {
+    "DataStore": {
+      "dataBindings": [
+        {
+          "namespace": "PostAuto",
+          "key": "departures",
+          "dataBindingName": "DS_PostAuto",
+          "dataType": "OBJECT"
+        }
+      ]
+    }
+  },
+  "mainTemplate": {
+    "parameters": [
+      "payload"
+    ],
+    "items": [
+      {
+        "type": "Frame",
+        "backgroundColor": "#002060",
+        "width": "100%",
+        "height": "100%",
+        "item": {
+          "type": "Container",
+          "direction": "column",
+          "width": "100%",
+          "height": "100%",
+          "items": [
+            {
+              "type": "Frame",
+              "backgroundColor": "#FFD200",
+              "item": {
+                "type": "Container",
+                "direction": "row",
+                "justifyContent": "spaceBetween",
+                "alignItems": "center",
+                "paddingLeft": "12dp",
+                "paddingRight": "12dp",
+                "paddingTop": "8dp",
+                "paddingBottom": "8dp",
+                "items": [
+                  {
+                    "type": "Text",
+                    "text": "PostAuto +",
+                    "fontSize": "18dp",
+                    "color": "#000000",
+                    "fontWeight": "bold",
+                    "maxLines": 1,
+                    "textAlign": "left",
+                    "shrink": 0
+                  },
+                  {
+                    "type": "Text",
+                    "text": "${DS_PostAuto && DS_PostAuto.updatedAt ? DS_PostAuto.updatedAt : payload.postauto.updatedAt}",
+                    "fontSize": "17dp",
+                    "color": "#000000",
+                    "fontWeight": "bold",
+                    "maxLines": 1,
+                    "textAlign": "right",
+                    "shrink": 0,
+                    "position": "absolute",
+                    "right": "12dp",
+                    "top": "8dp"
+                  }
+                ],
+                "width": "100%"
+              }
+            },
+            {
+              "type": "Container",
+              "direction": "column",
+              "paddingLeft": "14dp",
+              "paddingRight": "14dp",
+              "paddingTop": "10dp",
+              "paddingBottom": "4dp",
+              "items": [
+                {
+                  "type": "Text",
+                  "text": "${DS_PostAuto && DS_PostAuto.station ? DS_PostAuto.station : payload.postauto.station}",
+                  "fontSize": "24dp",
+                  "color": "#FFFFFF",
+                  "fontWeight": "bold",
+                  "maxLines": 1,
+                  "textAlign": "left"
+                },
+                {
+                  "type": "Text",
+                  "text": "Nächste Abfahrten",
+                  "fontSize": "16dp",
+                  "color": "#C8D7F0",
+                  "fontWeight": "normal",
+                  "maxLines": 1,
+                  "textAlign": "left"
+                }
+              ]
+            },
+            {
+              "type": "Frame",
+              "backgroundColor": "#5B83C4",
+              "height": "1dp",
+              "width": "100%",
+              "item": {
+                "type": "Container",
+                "height": "1dp",
+                "items": []
+              }
+            },
+            {
+              "type": "Container",
+              "direction": "row",
+              "alignItems": "center",
+              "paddingLeft": "10dp",
+              "paddingRight": "10dp",
+              "paddingTop": "10dp",
+              "paddingBottom": "10dp",
+              "items": [
+                {
+                  "type": "Frame",
+                  "backgroundColor": "#FFD200",
+                  "width": "42dp",
+                  "height": "26dp",
+                  "item": {
+                    "type": "Container",
+                    "direction": "row",
+                    "justifyContent": "center",
+                    "alignItems": "center",
+                    "width": "100%",
+                    "height": "100%",
+                    "items": [
+                      {
+                        "type": "Text",
+                        "text": "${DS_PostAuto && DS_PostAuto.r1.line ? DS_PostAuto.r1.line : payload.postauto.r1.line}",
+                        "fontSize": "15dp",
+                        "color": "#002060",
+                        "fontWeight": "bold",
+                        "maxLines": 1,
+                        "textAlign": "center"
+                      }
+                    ]
+                  },
+                  "shrink": 0
+                },
+                {
+                  "type": "Text",
+                  "text": "${DS_PostAuto && DS_PostAuto.r1.destination ? DS_PostAuto.r1.destination : payload.postauto.r1.destination}",
+                  "fontSize": "15dp",
+                  "color": "#FFFFFF",
+                  "fontWeight": "normal",
+                  "maxLines": 1,
+                  "textAlign": "left",
+                  "shrink": 0,
+                  "paddingLeft": "8dp",
+                  "width": "112dp"
+                },
+                {
+                  "type": "Container",
+                  "direction": "column",
+                  "alignItems": "end",
+                  "width": "130dp",
+                  "items": [
+                    {
+                      "type": "Container",
+                      "direction": "row",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "width": "100%",
+                      "items": [
+                        {
+                          "type": "Text",
+                          "text": "${DS_PostAuto && DS_PostAuto.r1 ? DS_PostAuto.r1.time + '   ' + DS_PostAuto.r1.countdown : payload.postauto.r1.time + '   ' + payload.postauto.r1.countdown}",
+                          "fontSize": "15dp",
+                          "color": "#FFFFFF",
+                          "fontWeight": "bold",
+                          "maxLines": 1,
+                          "textAlign": "right",
+                          "width": "100%",
+                          "shrink": 0
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Text",
+                      "when": "${(DS_PostAuto && DS_PostAuto.r1 && DS_PostAuto.r1.delayText) || (!DS_PostAuto && payload.postauto.r1.delayText)}",
+                      "text": "${DS_PostAuto && DS_PostAuto.r1.delayText ? DS_PostAuto.r1.delayText : payload.postauto.r1.delayText}",
+                      "fontSize": "12dp",
+                      "color": "#FF5A5A",
+                      "fontWeight": "bold",
+                      "maxLines": 1,
+                      "textAlign": "right",
+                      "width": "100%"
+                    },
+                    {
+                      "type": "Text",
+                      "when": "${!((DS_PostAuto && DS_PostAuto.r1 && DS_PostAuto.r1.indicatorBlink) || (!DS_PostAuto && payload.postauto.r1.indicatorBlink))}",
+                      "text": "${DS_PostAuto && DS_PostAuto.r1.indicatorText ? DS_PostAuto.r1.indicatorText : payload.postauto.r1.indicatorText}",
+                      "fontSize": "12dp",
+                      "color": "${DS_PostAuto && DS_PostAuto.r1.indicatorColor ? DS_PostAuto.r1.indicatorColor : payload.postauto.r1.indicatorColor}",
+                      "fontWeight": "bold",
+                      "maxLines": 1,
+                      "textAlign": "right",
+                      "width": "100%"
+                    },
+                    {
+                      "type": "Text",
+                      "when": "${(DS_PostAuto && DS_PostAuto.r1 && DS_PostAuto.r1.indicatorBlink) || (!DS_PostAuto && payload.postauto.r1.indicatorBlink)}",
+                      "id": "indicator1",
+                      "text": "${DS_PostAuto && DS_PostAuto.r1.indicatorText ? DS_PostAuto.r1.indicatorText : payload.postauto.r1.indicatorText}",
+                      "fontSize": "12dp",
+                      "color": "${DS_PostAuto && DS_PostAuto.r1.indicatorColor ? DS_PostAuto.r1.indicatorColor : payload.postauto.r1.indicatorColor}",
+                      "fontWeight": "bold",
+                      "maxLines": 1,
+                      "textAlign": "right",
+                      "width": "100%",
+                      "onMount": [
+                        {
+                          "type": "AnimateItem",
+                          "componentId": "indicator1",
+                          "duration": 700,
+                          "repeatCount": 10000,
+                          "repeatMode": "reverse",
+                          "value": [
+                            {
+                              "property": "opacity",
+                              "from": 0.15,
+                              "to": 1
+                            }
+                          ],
+                          "sequencer": "anim_indicator1"
+                        }
+                      ]
+                    }
+                  ],
+                  "shrink": 0
+                }
+              ],
+              "justifyContent": "spaceBetween"
+            },
+            {
+              "type": "Frame",
+              "backgroundColor": "#5B83C4",
+              "height": "1dp",
+              "width": "100%",
+              "item": {
+                "type": "Container",
+                "height": "1dp",
+                "items": []
+              }
+            },
+            {
+              "type": "Container",
+              "direction": "row",
+              "alignItems": "center",
+              "paddingLeft": "10dp",
+              "paddingRight": "10dp",
+              "paddingTop": "10dp",
+              "paddingBottom": "10dp",
+              "items": [
+                {
+                  "type": "Frame",
+                  "backgroundColor": "#FFD200",
+                  "width": "42dp",
+                  "height": "26dp",
+                  "item": {
+                    "type": "Container",
+                    "direction": "row",
+                    "justifyContent": "center",
+                    "alignItems": "center",
+                    "width": "100%",
+                    "height": "100%",
+                    "items": [
+                      {
+                        "type": "Text",
+                        "text": "${DS_PostAuto && DS_PostAuto.r2.line ? DS_PostAuto.r2.line : payload.postauto.r2.line}",
+                        "fontSize": "15dp",
+                        "color": "#002060",
+                        "fontWeight": "bold",
+                        "maxLines": 1,
+                        "textAlign": "center"
+                      }
+                    ]
+                  },
+                  "shrink": 0
+                },
+                {
+                  "type": "Text",
+                  "text": "${DS_PostAuto && DS_PostAuto.r2.destination ? DS_PostAuto.r2.destination : payload.postauto.r2.destination}",
+                  "fontSize": "15dp",
+                  "color": "#FFFFFF",
+                  "fontWeight": "normal",
+                  "maxLines": 1,
+                  "textAlign": "left",
+                  "shrink": 0,
+                  "paddingLeft": "8dp",
+                  "width": "112dp"
+                },
+                {
+                  "type": "Container",
+                  "direction": "column",
+                  "alignItems": "end",
+                  "width": "130dp",
+                  "items": [
+                    {
+                      "type": "Container",
+                      "direction": "row",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "width": "100%",
+                      "items": [
+                        {
+                          "type": "Text",
+                          "text": "${DS_PostAuto && DS_PostAuto.r2 ? DS_PostAuto.r2.time + '   ' + DS_PostAuto.r2.countdown : payload.postauto.r2.time + '   ' + payload.postauto.r2.countdown}",
+                          "fontSize": "15dp",
+                          "color": "#FFFFFF",
+                          "fontWeight": "bold",
+                          "maxLines": 1,
+                          "textAlign": "right",
+                          "width": "100%",
+                          "shrink": 0
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Text",
+                      "when": "${(DS_PostAuto && DS_PostAuto.r2 && DS_PostAuto.r2.delayText) || (!DS_PostAuto && payload.postauto.r2.delayText)}",
+                      "text": "${DS_PostAuto && DS_PostAuto.r2.delayText ? DS_PostAuto.r2.delayText : payload.postauto.r2.delayText}",
+                      "fontSize": "12dp",
+                      "color": "#FF5A5A",
+                      "fontWeight": "bold",
+                      "maxLines": 1,
+                      "textAlign": "right",
+                      "width": "100%"
+                    },
+                    {
+                      "type": "Text",
+                      "when": "${!((DS_PostAuto && DS_PostAuto.r2 && DS_PostAuto.r2.indicatorBlink) || (!DS_PostAuto && payload.postauto.r2.indicatorBlink))}",
+                      "text": "${DS_PostAuto && DS_PostAuto.r2.indicatorText ? DS_PostAuto.r2.indicatorText : payload.postauto.r2.indicatorText}",
+                      "fontSize": "12dp",
+                      "color": "${DS_PostAuto && DS_PostAuto.r2.indicatorColor ? DS_PostAuto.r2.indicatorColor : payload.postauto.r2.indicatorColor}",
+                      "fontWeight": "bold",
+                      "maxLines": 1,
+                      "textAlign": "right",
+                      "width": "100%"
+                    },
+                    {
+                      "type": "Text",
+                      "when": "${(DS_PostAuto && DS_PostAuto.r2 && DS_PostAuto.r2.indicatorBlink) || (!DS_PostAuto && payload.postauto.r2.indicatorBlink)}",
+                      "id": "indicator2",
+                      "text": "${DS_PostAuto && DS_PostAuto.r2.indicatorText ? DS_PostAuto.r2.indicatorText : payload.postauto.r2.indicatorText}",
+                      "fontSize": "12dp",
+                      "color": "${DS_PostAuto && DS_PostAuto.r2.indicatorColor ? DS_PostAuto.r2.indicatorColor : payload.postauto.r2.indicatorColor}",
+                      "fontWeight": "bold",
+                      "maxLines": 1,
+                      "textAlign": "right",
+                      "width": "100%",
+                      "onMount": [
+                        {
+                          "type": "AnimateItem",
+                          "componentId": "indicator2",
+                          "duration": 700,
+                          "repeatCount": 10000,
+                          "repeatMode": "reverse",
+                          "value": [
+                            {
+                              "property": "opacity",
+                              "from": 0.15,
+                              "to": 1
+                            }
+                          ],
+                          "sequencer": "anim_indicator2"
+                        }
+                      ]
+                    }
+                  ],
+                  "shrink": 0
+                }
+              ],
+              "justifyContent": "spaceBetween"
+            },
+            {
+              "type": "Frame",
+              "backgroundColor": "#5B83C4",
+              "height": "1dp",
+              "width": "100%",
+              "item": {
+                "type": "Container",
+                "height": "1dp",
+                "items": []
+              }
+            },
+            {
+              "type": "Container",
+              "direction": "row",
+              "alignItems": "center",
+              "paddingLeft": "10dp",
+              "paddingRight": "10dp",
+              "paddingTop": "10dp",
+              "paddingBottom": "10dp",
+              "items": [
+                {
+                  "type": "Frame",
+                  "backgroundColor": "#FFD200",
+                  "width": "42dp",
+                  "height": "26dp",
+                  "item": {
+                    "type": "Container",
+                    "direction": "row",
+                    "justifyContent": "center",
+                    "alignItems": "center",
+                    "width": "100%",
+                    "height": "100%",
+                    "items": [
+                      {
+                        "type": "Text",
+                        "text": "${DS_PostAuto && DS_PostAuto.r3.line ? DS_PostAuto.r3.line : payload.postauto.r3.line}",
+                        "fontSize": "15dp",
+                        "color": "#002060",
+                        "fontWeight": "bold",
+                        "maxLines": 1,
+                        "textAlign": "center"
+                      }
+                    ]
+                  },
+                  "shrink": 0
+                },
+                {
+                  "type": "Text",
+                  "text": "${DS_PostAuto && DS_PostAuto.r3.destination ? DS_PostAuto.r3.destination : payload.postauto.r3.destination}",
+                  "fontSize": "15dp",
+                  "color": "#FFFFFF",
+                  "fontWeight": "normal",
+                  "maxLines": 1,
+                  "textAlign": "left",
+                  "shrink": 0,
+                  "paddingLeft": "8dp",
+                  "width": "112dp"
+                },
+                {
+                  "type": "Container",
+                  "direction": "column",
+                  "alignItems": "end",
+                  "width": "130dp",
+                  "items": [
+                    {
+                      "type": "Container",
+                      "direction": "row",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "width": "100%",
+                      "items": [
+                        {
+                          "type": "Text",
+                          "text": "${DS_PostAuto && DS_PostAuto.r3 ? DS_PostAuto.r3.time + '   ' + DS_PostAuto.r3.countdown : payload.postauto.r3.time + '   ' + payload.postauto.r3.countdown}",
+                          "fontSize": "15dp",
+                          "color": "#FFFFFF",
+                          "fontWeight": "bold",
+                          "maxLines": 1,
+                          "textAlign": "right",
+                          "width": "100%",
+                          "shrink": 0
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Text",
+                      "when": "${(DS_PostAuto && DS_PostAuto.r3 && DS_PostAuto.r3.delayText) || (!DS_PostAuto && payload.postauto.r3.delayText)}",
+                      "text": "${DS_PostAuto && DS_PostAuto.r3.delayText ? DS_PostAuto.r3.delayText : payload.postauto.r3.delayText}",
+                      "fontSize": "12dp",
+                      "color": "#FF5A5A",
+                      "fontWeight": "bold",
+                      "maxLines": 1,
+                      "textAlign": "right",
+                      "width": "100%"
+                    },
+                    {
+                      "type": "Text",
+                      "when": "${!((DS_PostAuto && DS_PostAuto.r3 && DS_PostAuto.r3.indicatorBlink) || (!DS_PostAuto && payload.postauto.r3.indicatorBlink))}",
+                      "text": "${DS_PostAuto && DS_PostAuto.r3.indicatorText ? DS_PostAuto.r3.indicatorText : payload.postauto.r3.indicatorText}",
+                      "fontSize": "12dp",
+                      "color": "${DS_PostAuto && DS_PostAuto.r3.indicatorColor ? DS_PostAuto.r3.indicatorColor : payload.postauto.r3.indicatorColor}",
+                      "fontWeight": "bold",
+                      "maxLines": 1,
+                      "textAlign": "right",
+                      "width": "100%"
+                    },
+                    {
+                      "type": "Text",
+                      "when": "${(DS_PostAuto && DS_PostAuto.r3 && DS_PostAuto.r3.indicatorBlink) || (!DS_PostAuto && payload.postauto.r3.indicatorBlink)}",
+                      "id": "indicator3",
+                      "text": "${DS_PostAuto && DS_PostAuto.r3.indicatorText ? DS_PostAuto.r3.indicatorText : payload.postauto.r3.indicatorText}",
+                      "fontSize": "12dp",
+                      "color": "${DS_PostAuto && DS_PostAuto.r3.indicatorColor ? DS_PostAuto.r3.indicatorColor : payload.postauto.r3.indicatorColor}",
+                      "fontWeight": "bold",
+                      "maxLines": 1,
+                      "textAlign": "right",
+                      "width": "100%",
+                      "onMount": [
+                        {
+                          "type": "AnimateItem",
+                          "componentId": "indicator3",
+                          "duration": 700,
+                          "repeatCount": 10000,
+                          "repeatMode": "reverse",
+                          "value": [
+                            {
+                              "property": "opacity",
+                              "from": 0.15,
+                              "to": 1
+                            }
+                          ],
+                          "sequencer": "anim_indicator3"
+                        }
+                      ]
+                    }
+                  ],
+                  "shrink": 0
+                }
+              ],
+              "justifyContent": "spaceBetween"
+            },
+            {
+              "type": "Frame",
+              "backgroundColor": "#5B83C4",
+              "height": "1dp",
+              "width": "100%",
+              "item": {
+                "type": "Container",
+                "height": "1dp",
+                "items": []
+              }
+            },
+            {
+              "type": "Container",
+              "direction": "row",
+              "alignItems": "center",
+              "paddingLeft": "10dp",
+              "paddingRight": "10dp",
+              "paddingTop": "10dp",
+              "paddingBottom": "10dp",
+              "items": [
+                {
+                  "type": "Frame",
+                  "backgroundColor": "#FFD200",
+                  "width": "42dp",
+                  "height": "26dp",
+                  "item": {
+                    "type": "Container",
+                    "direction": "row",
+                    "justifyContent": "center",
+                    "alignItems": "center",
+                    "width": "100%",
+                    "height": "100%",
+                    "items": [
+                      {
+                        "type": "Text",
+                        "text": "${DS_PostAuto && DS_PostAuto.r4.line ? DS_PostAuto.r4.line : payload.postauto.r4.line}",
+                        "fontSize": "15dp",
+                        "color": "#002060",
+                        "fontWeight": "bold",
+                        "maxLines": 1,
+                        "textAlign": "center"
+                      }
+                    ]
+                  },
+                  "shrink": 0
+                },
+                {
+                  "type": "Text",
+                  "text": "${DS_PostAuto && DS_PostAuto.r4.destination ? DS_PostAuto.r4.destination : payload.postauto.r4.destination}",
+                  "fontSize": "15dp",
+                  "color": "#FFFFFF",
+                  "fontWeight": "normal",
+                  "maxLines": 1,
+                  "textAlign": "left",
+                  "shrink": 0,
+                  "paddingLeft": "8dp",
+                  "width": "112dp"
+                },
+                {
+                  "type": "Container",
+                  "direction": "column",
+                  "alignItems": "end",
+                  "width": "130dp",
+                  "items": [
+                    {
+                      "type": "Container",
+                      "direction": "row",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "width": "100%",
+                      "items": [
+                        {
+                          "type": "Text",
+                          "text": "${DS_PostAuto && DS_PostAuto.r4 ? DS_PostAuto.r4.time + '   ' + DS_PostAuto.r4.countdown : payload.postauto.r4.time + '   ' + payload.postauto.r4.countdown}",
+                          "fontSize": "15dp",
+                          "color": "#FFFFFF",
+                          "fontWeight": "bold",
+                          "maxLines": 1,
+                          "textAlign": "right",
+                          "width": "100%",
+                          "shrink": 0
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Text",
+                      "when": "${(DS_PostAuto && DS_PostAuto.r4 && DS_PostAuto.r4.delayText) || (!DS_PostAuto && payload.postauto.r4.delayText)}",
+                      "text": "${DS_PostAuto && DS_PostAuto.r4.delayText ? DS_PostAuto.r4.delayText : payload.postauto.r4.delayText}",
+                      "fontSize": "12dp",
+                      "color": "#FF5A5A",
+                      "fontWeight": "bold",
+                      "maxLines": 1,
+                      "textAlign": "right",
+                      "width": "100%"
+                    },
+                    {
+                      "type": "Text",
+                      "when": "${!((DS_PostAuto && DS_PostAuto.r4 && DS_PostAuto.r4.indicatorBlink) || (!DS_PostAuto && payload.postauto.r4.indicatorBlink))}",
+                      "text": "${DS_PostAuto && DS_PostAuto.r4.indicatorText ? DS_PostAuto.r4.indicatorText : payload.postauto.r4.indicatorText}",
+                      "fontSize": "12dp",
+                      "color": "${DS_PostAuto && DS_PostAuto.r4.indicatorColor ? DS_PostAuto.r4.indicatorColor : payload.postauto.r4.indicatorColor}",
+                      "fontWeight": "bold",
+                      "maxLines": 1,
+                      "textAlign": "right",
+                      "width": "100%"
+                    },
+                    {
+                      "type": "Text",
+                      "when": "${(DS_PostAuto && DS_PostAuto.r4 && DS_PostAuto.r4.indicatorBlink) || (!DS_PostAuto && payload.postauto.r4.indicatorBlink)}",
+                      "id": "indicator4",
+                      "text": "${DS_PostAuto && DS_PostAuto.r4.indicatorText ? DS_PostAuto.r4.indicatorText : payload.postauto.r4.indicatorText}",
+                      "fontSize": "12dp",
+                      "color": "${DS_PostAuto && DS_PostAuto.r4.indicatorColor ? DS_PostAuto.r4.indicatorColor : payload.postauto.r4.indicatorColor}",
+                      "fontWeight": "bold",
+                      "maxLines": 1,
+                      "textAlign": "right",
+                      "width": "100%",
+                      "onMount": [
+                        {
+                          "type": "AnimateItem",
+                          "componentId": "indicator4",
+                          "duration": 700,
+                          "repeatCount": 10000,
+                          "repeatMode": "reverse",
+                          "value": [
+                            {
+                              "property": "opacity",
+                              "from": 0.15,
+                              "to": 1
+                            }
+                          ],
+                          "sequencer": "anim_indicator4"
+                        }
+                      ]
+                    }
+                  ],
+                  "shrink": 0
+                }
+              ],
+              "justifyContent": "spaceBetween"
+            },
+            {
+              "type": "Frame",
+              "backgroundColor": "#5B83C4",
+              "height": "1dp",
+              "width": "100%",
+              "item": {
+                "type": "Container",
+                "height": "1dp",
+                "items": []
+              }
+            },
+            {
+              "type": "Container",
+              "direction": "row",
+              "alignItems": "center",
+              "paddingLeft": "10dp",
+              "paddingRight": "10dp",
+              "paddingTop": "10dp",
+              "paddingBottom": "10dp",
+              "items": [
+                {
+                  "type": "Frame",
+                  "backgroundColor": "#FFD200",
+                  "width": "42dp",
+                  "height": "26dp",
+                  "item": {
+                    "type": "Container",
+                    "direction": "row",
+                    "justifyContent": "center",
+                    "alignItems": "center",
+                    "width": "100%",
+                    "height": "100%",
+                    "items": [
+                      {
+                        "type": "Text",
+                        "text": "${DS_PostAuto && DS_PostAuto.r5.line ? DS_PostAuto.r5.line : payload.postauto.r5.line}",
+                        "fontSize": "15dp",
+                        "color": "#002060",
+                        "fontWeight": "bold",
+                        "maxLines": 1,
+                        "textAlign": "center"
+                      }
+                    ]
+                  },
+                  "shrink": 0
+                },
+                {
+                  "type": "Text",
+                  "text": "${DS_PostAuto && DS_PostAuto.r5.destination ? DS_PostAuto.r5.destination : payload.postauto.r5.destination}",
+                  "fontSize": "15dp",
+                  "color": "#FFFFFF",
+                  "fontWeight": "normal",
+                  "maxLines": 1,
+                  "textAlign": "left",
+                  "shrink": 0,
+                  "paddingLeft": "8dp",
+                  "width": "112dp"
+                },
+                {
+                  "type": "Container",
+                  "direction": "column",
+                  "alignItems": "end",
+                  "width": "130dp",
+                  "items": [
+                    {
+                      "type": "Container",
+                      "direction": "row",
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "width": "100%",
+                      "items": [
+                        {
+                          "type": "Text",
+                          "text": "${DS_PostAuto && DS_PostAuto.r5 ? DS_PostAuto.r5.time + '   ' + DS_PostAuto.r5.countdown : payload.postauto.r5.time + '   ' + payload.postauto.r5.countdown}",
+                          "fontSize": "15dp",
+                          "color": "#FFFFFF",
+                          "fontWeight": "bold",
+                          "maxLines": 1,
+                          "textAlign": "right",
+                          "width": "100%",
+                          "shrink": 0
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Text",
+                      "when": "${(DS_PostAuto && DS_PostAuto.r5 && DS_PostAuto.r5.delayText) || (!DS_PostAuto && payload.postauto.r5.delayText)}",
+                      "text": "${DS_PostAuto && DS_PostAuto.r5.delayText ? DS_PostAuto.r5.delayText : payload.postauto.r5.delayText}",
+                      "fontSize": "12dp",
+                      "color": "#FF5A5A",
+                      "fontWeight": "bold",
+                      "maxLines": 1,
+                      "textAlign": "right",
+                      "width": "100%"
+                    },
+                    {
+                      "type": "Text",
+                      "when": "${!((DS_PostAuto && DS_PostAuto.r5 && DS_PostAuto.r5.indicatorBlink) || (!DS_PostAuto && payload.postauto.r5.indicatorBlink))}",
+                      "text": "${DS_PostAuto && DS_PostAuto.r5.indicatorText ? DS_PostAuto.r5.indicatorText : payload.postauto.r5.indicatorText}",
+                      "fontSize": "12dp",
+                      "color": "${DS_PostAuto && DS_PostAuto.r5.indicatorColor ? DS_PostAuto.r5.indicatorColor : payload.postauto.r5.indicatorColor}",
+                      "fontWeight": "bold",
+                      "maxLines": 1,
+                      "textAlign": "right",
+                      "width": "100%"
+                    },
+                    {
+                      "type": "Text",
+                      "when": "${(DS_PostAuto && DS_PostAuto.r5 && DS_PostAuto.r5.indicatorBlink) || (!DS_PostAuto && payload.postauto.r5.indicatorBlink)}",
+                      "id": "indicator5",
+                      "text": "${DS_PostAuto && DS_PostAuto.r5.indicatorText ? DS_PostAuto.r5.indicatorText : payload.postauto.r5.indicatorText}",
+                      "fontSize": "12dp",
+                      "color": "${DS_PostAuto && DS_PostAuto.r5.indicatorColor ? DS_PostAuto.r5.indicatorColor : payload.postauto.r5.indicatorColor}",
+                      "fontWeight": "bold",
+                      "maxLines": 1,
+                      "textAlign": "right",
+                      "width": "100%",
+                      "onMount": [
+                        {
+                          "type": "AnimateItem",
+                          "componentId": "indicator5",
+                          "duration": 700,
+                          "repeatCount": 10000,
+                          "repeatMode": "reverse",
+                          "value": [
+                            {
+                              "property": "opacity",
+                              "from": 0.15,
+                              "to": 1
+                            }
+                          ],
+                          "sequencer": "anim_indicator5"
+                        }
+                      ]
+                    }
+                  ],
+                  "shrink": 0
+                }
+              ],
+              "justifyContent": "spaceBetween"
+            },
+            {
+              "type": "Frame",
+              "backgroundColor": "#5B83C4",
+              "height": "1dp",
+              "width": "100%",
+              "item": {
+                "type": "Container",
+                "height": "1dp",
+                "items": []
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

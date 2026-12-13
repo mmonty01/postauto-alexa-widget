@@ -1,0 +1,66 @@
+{
+  "postauto": {
+    "station": "Your Station",
+    "updatedAt": "18:39",
+    "r1": {
+      "line": "100",
+      "destination": "City Center",
+      "time": "18:55",
+      "delayText": "",
+      "countdown": "in 12 Min",
+      "leaveNow": true,
+      "countdownColor": "#FFD23F",
+      "indicatorText": "● jetzt los",
+      "indicatorColor": "#FFD200",
+      "indicatorBlink": true
+    },
+    "r2": {
+      "line": "100",
+      "destination": "Main Station",
+      "time": "19:00",
+      "delayText": "",
+      "countdown": "in 20 Min",
+      "leaveNow": true,
+      "countdownColor": "#FFD23F",
+      "indicatorText": "● jetzt los",
+      "indicatorColor": "#FFD200",
+      "indicatorBlink": true
+    },
+    "r3": {
+      "line": "100",
+      "destination": "City Center",
+      "time": "19:25",
+      "delayText": "",
+      "countdown": "in 45 Min",
+      "leaveNow": false,
+      "countdownColor": "#FFFFFF",
+      "indicatorText": "● entspannt",
+      "indicatorColor": "#7CFFB2",
+      "indicatorBlink": false
+    },
+    "r4": {
+      "line": "100",
+      "destination": "Airport",
+      "time": "19:35",
+      "delayText": "⚠ +5 Min",
+      "countdown": "in 56 Min",
+      "leaveNow": false,
+      "countdownColor": "#FFFFFF",
+      "indicatorText": "● entspannt",
+      "indicatorColor": "#7CFFB2",
+      "indicatorBlink": false
+    },
+    "r5": {
+      "line": "100",
+      "destination": "Main Station",
+      "time": "20:00",
+      "delayText": "",
+      "countdown": "in 80 Min",
+      "leaveNow": false,
+      "countdownColor": "#FFFFFF",
+      "indicatorText": "● entspannt",
+      "indicatorColor": "#7CFFB2",
+      "indicatorBlink": false
+    }
+  }
+}
