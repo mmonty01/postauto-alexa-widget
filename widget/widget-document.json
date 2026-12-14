@@ -226,7 +226,7 @@
                           "type": "AnimateItem",
                           "componentId": "indicator1",
                           "duration": 700,
-                          "repeatCount": 10000,
+                          "repeatCount": 1000000,
                           "repeatMode": "reverse",
                           "value": [
                             {
@@ -367,7 +367,7 @@
                           "type": "AnimateItem",
                           "componentId": "indicator2",
                           "duration": 700,
-                          "repeatCount": 10000,
+                          "repeatCount": 1000000,
                           "repeatMode": "reverse",
                           "value": [
                             {
@@ -508,7 +508,7 @@
                           "type": "AnimateItem",
                           "componentId": "indicator3",
                           "duration": 700,
-                          "repeatCount": 10000,
+                          "repeatCount": 1000000,
                           "repeatMode": "reverse",
                           "value": [
                             {
@@ -649,7 +649,7 @@
                           "type": "AnimateItem",
                           "componentId": "indicator4",
                           "duration": 700,
-                          "repeatCount": 10000,
+                          "repeatCount": 1000000,
                           "repeatMode": "reverse",
                           "value": [
                             {
@@ -790,7 +790,7 @@
                           "type": "AnimateItem",
                           "componentId": "indicator5",
                           "duration": 700,
-                          "repeatCount": 10000,
+                          "repeatCount": 1000000,
                           "repeatMode": "reverse",
                           "value": [
                             {
