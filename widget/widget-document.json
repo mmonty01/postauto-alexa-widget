@@ -86,7 +86,7 @@
               "items": [
                 {
                   "type": "Text",
-                  "text": "${DS_PostAuto && DS_PostAuto.station ? DS_PostAuto.station : payload.postauto.station}",
+                  "text": "Magden, Post",
                   "fontSize": "24dp",
                   "color": "#FFFFFF",
                   "fontWeight": "bold",
@@ -200,42 +200,53 @@
                       "width": "100%"
                     },
                     {
-                      "type": "Text",
-                      "when": "${!((DS_PostAuto && DS_PostAuto.r1 && DS_PostAuto.r1.indicatorBlink) || (!DS_PostAuto && payload.postauto.r1.indicatorBlink))}",
-                      "text": "${DS_PostAuto && DS_PostAuto.r1.indicatorText ? DS_PostAuto.r1.indicatorText : payload.postauto.r1.indicatorText}",
-                      "fontSize": "12dp",
-                      "color": "${DS_PostAuto && DS_PostAuto.r1.indicatorColor ? DS_PostAuto.r1.indicatorColor : payload.postauto.r1.indicatorColor}",
-                      "fontWeight": "bold",
-                      "maxLines": 1,
-                      "textAlign": "right",
-                      "width": "100%"
-                    },
-                    {
-                      "type": "Text",
-                      "when": "${(DS_PostAuto && DS_PostAuto.r1 && DS_PostAuto.r1.indicatorBlink) || (!DS_PostAuto && payload.postauto.r1.indicatorBlink)}",
-                      "id": "indicator1",
-                      "text": "${DS_PostAuto && DS_PostAuto.r1.indicatorText ? DS_PostAuto.r1.indicatorText : payload.postauto.r1.indicatorText}",
-                      "fontSize": "12dp",
-                      "color": "${DS_PostAuto && DS_PostAuto.r1.indicatorColor ? DS_PostAuto.r1.indicatorColor : payload.postauto.r1.indicatorColor}",
-                      "fontWeight": "bold",
-                      "maxLines": 1,
-                      "textAlign": "right",
+                      "type": "Container",
                       "width": "100%",
-                      "onMount": [
+                      "height": "16dp",
+                      "items": [
                         {
-                          "type": "AnimateItem",
-                          "componentId": "indicator1",
-                          "duration": 700,
-                          "repeatCount": 1000000,
-                          "repeatMode": "reverse",
-                          "value": [
+                          "type": "Text",
+                          "fontSize": "12dp",
+                          "color": "${((DS_PostAuto && DS_PostAuto.r1 && DS_PostAuto.r1.indicatorColor) ? DS_PostAuto.r1.indicatorColor : (payload.postauto.r1 ? payload.postauto.r1.indicatorColor : '#FFFFFF'))}",
+                          "fontWeight": "bold",
+                          "maxLines": 1,
+                          "textAlign": "right",
+                          "width": "100%",
+                          "position": "absolute",
+                          "right": 0,
+                          "top": 0,
+                          "text": "${((DS_PostAuto && DS_PostAuto.r1 && DS_PostAuto.r1.indicatorBlink) || (!DS_PostAuto && payload.postauto.r1 && payload.postauto.r1.indicatorBlink)) ? '' : ((DS_PostAuto && DS_PostAuto.r1 && DS_PostAuto.r1.indicatorText) ? DS_PostAuto.r1.indicatorText : (payload.postauto.r1 ? payload.postauto.r1.indicatorText : ''))}"
+                        },
+                        {
+                          "type": "Text",
+                          "fontSize": "12dp",
+                          "color": "${((DS_PostAuto && DS_PostAuto.r1 && DS_PostAuto.r1.indicatorColor) ? DS_PostAuto.r1.indicatorColor : (payload.postauto.r1 ? payload.postauto.r1.indicatorColor : '#FFFFFF'))}",
+                          "fontWeight": "bold",
+                          "maxLines": 1,
+                          "textAlign": "right",
+                          "width": "100%",
+                          "position": "absolute",
+                          "right": 0,
+                          "top": 0,
+                          "id": "indicator1",
+                          "text": "${((DS_PostAuto && DS_PostAuto.r1 && DS_PostAuto.r1.indicatorBlink) || (!DS_PostAuto && payload.postauto.r1 && payload.postauto.r1.indicatorBlink)) ? ((DS_PostAuto && DS_PostAuto.r1 && DS_PostAuto.r1.indicatorText) ? DS_PostAuto.r1.indicatorText : (payload.postauto.r1 ? payload.postauto.r1.indicatorText : '')) : ''}",
+                          "onMount": [
                             {
-                              "property": "opacity",
-                              "from": 0.15,
-                              "to": 1
+                              "type": "AnimateItem",
+                              "componentId": "indicator1",
+                              "duration": 700,
+                              "repeatCount": 1000000,
+                              "repeatMode": "reverse",
+                              "value": [
+                                {
+                                  "property": "opacity",
+                                  "from": 0.1,
+                                  "to": 1
+                                }
+                              ],
+                              "sequencer": "anim_indicator1"
                             }
-                          ],
-                          "sequencer": "anim_indicator1"
+                          ]
                         }
                       ]
                     }
@@ -341,42 +352,53 @@
                       "width": "100%"
                     },
                     {
-                      "type": "Text",
-                      "when": "${!((DS_PostAuto && DS_PostAuto.r2 && DS_PostAuto.r2.indicatorBlink) || (!DS_PostAuto && payload.postauto.r2.indicatorBlink))}",
-                      "text": "${DS_PostAuto && DS_PostAuto.r2.indicatorText ? DS_PostAuto.r2.indicatorText : payload.postauto.r2.indicatorText}",
-                      "fontSize": "12dp",
-                      "color": "${DS_PostAuto && DS_PostAuto.r2.indicatorColor ? DS_PostAuto.r2.indicatorColor : payload.postauto.r2.indicatorColor}",
-                      "fontWeight": "bold",
-                      "maxLines": 1,
-                      "textAlign": "right",
-                      "width": "100%"
-                    },
-                    {
-                      "type": "Text",
-                      "when": "${(DS_PostAuto && DS_PostAuto.r2 && DS_PostAuto.r2.indicatorBlink) || (!DS_PostAuto && payload.postauto.r2.indicatorBlink)}",
-                      "id": "indicator2",
-                      "text": "${DS_PostAuto && DS_PostAuto.r2.indicatorText ? DS_PostAuto.r2.indicatorText : payload.postauto.r2.indicatorText}",
-                      "fontSize": "12dp",
-                      "color": "${DS_PostAuto && DS_PostAuto.r2.indicatorColor ? DS_PostAuto.r2.indicatorColor : payload.postauto.r2.indicatorColor}",
-                      "fontWeight": "bold",
-                      "maxLines": 1,
-                      "textAlign": "right",
+                      "type": "Container",
                       "width": "100%",
-                      "onMount": [
+                      "height": "16dp",
+                      "items": [
                         {
-                          "type": "AnimateItem",
-                          "componentId": "indicator2",
-                          "duration": 700,
-                          "repeatCount": 1000000,
-                          "repeatMode": "reverse",
-                          "value": [
+                          "type": "Text",
+                          "fontSize": "12dp",
+                          "color": "${((DS_PostAuto && DS_PostAuto.r2 && DS_PostAuto.r2.indicatorColor) ? DS_PostAuto.r2.indicatorColor : (payload.postauto.r2 ? payload.postauto.r2.indicatorColor : '#FFFFFF'))}",
+                          "fontWeight": "bold",
+                          "maxLines": 1,
+                          "textAlign": "right",
+                          "width": "100%",
+                          "position": "absolute",
+                          "right": 0,
+                          "top": 0,
+                          "text": "${((DS_PostAuto && DS_PostAuto.r2 && DS_PostAuto.r2.indicatorBlink) || (!DS_PostAuto && payload.postauto.r2 && payload.postauto.r2.indicatorBlink)) ? '' : ((DS_PostAuto && DS_PostAuto.r2 && DS_PostAuto.r2.indicatorText) ? DS_PostAuto.r2.indicatorText : (payload.postauto.r2 ? payload.postauto.r2.indicatorText : ''))}"
+                        },
+                        {
+                          "type": "Text",
+                          "fontSize": "12dp",
+                          "color": "${((DS_PostAuto && DS_PostAuto.r2 && DS_PostAuto.r2.indicatorColor) ? DS_PostAuto.r2.indicatorColor : (payload.postauto.r2 ? payload.postauto.r2.indicatorColor : '#FFFFFF'))}",
+                          "fontWeight": "bold",
+                          "maxLines": 1,
+                          "textAlign": "right",
+                          "width": "100%",
+                          "position": "absolute",
+                          "right": 0,
+                          "top": 0,
+                          "id": "indicator2",
+                          "text": "${((DS_PostAuto && DS_PostAuto.r2 && DS_PostAuto.r2.indicatorBlink) || (!DS_PostAuto && payload.postauto.r2 && payload.postauto.r2.indicatorBlink)) ? ((DS_PostAuto && DS_PostAuto.r2 && DS_PostAuto.r2.indicatorText) ? DS_PostAuto.r2.indicatorText : (payload.postauto.r2 ? payload.postauto.r2.indicatorText : '')) : ''}",
+                          "onMount": [
                             {
-                              "property": "opacity",
-                              "from": 0.15,
-                              "to": 1
+                              "type": "AnimateItem",
+                              "componentId": "indicator2",
+                              "duration": 700,
+                              "repeatCount": 1000000,
+                              "repeatMode": "reverse",
+                              "value": [
+                                {
+                                  "property": "opacity",
+                                  "from": 0.1,
+                                  "to": 1
+                                }
+                              ],
+                              "sequencer": "anim_indicator2"
                             }
-                          ],
-                          "sequencer": "anim_indicator2"
+                          ]
                         }
                       ]
                     }
@@ -482,42 +504,53 @@
                       "width": "100%"
                     },
                     {
-                      "type": "Text",
-                      "when": "${!((DS_PostAuto && DS_PostAuto.r3 && DS_PostAuto.r3.indicatorBlink) || (!DS_PostAuto && payload.postauto.r3.indicatorBlink))}",
-                      "text": "${DS_PostAuto && DS_PostAuto.r3.indicatorText ? DS_PostAuto.r3.indicatorText : payload.postauto.r3.indicatorText}",
-                      "fontSize": "12dp",
-                      "color": "${DS_PostAuto && DS_PostAuto.r3.indicatorColor ? DS_PostAuto.r3.indicatorColor : payload.postauto.r3.indicatorColor}",
-                      "fontWeight": "bold",
-                      "maxLines": 1,
-                      "textAlign": "right",
-                      "width": "100%"
-                    },
-                    {
-                      "type": "Text",
-                      "when": "${(DS_PostAuto && DS_PostAuto.r3 && DS_PostAuto.r3.indicatorBlink) || (!DS_PostAuto && payload.postauto.r3.indicatorBlink)}",
-                      "id": "indicator3",
-                      "text": "${DS_PostAuto && DS_PostAuto.r3.indicatorText ? DS_PostAuto.r3.indicatorText : payload.postauto.r3.indicatorText}",
-                      "fontSize": "12dp",
-                      "color": "${DS_PostAuto && DS_PostAuto.r3.indicatorColor ? DS_PostAuto.r3.indicatorColor : payload.postauto.r3.indicatorColor}",
-                      "fontWeight": "bold",
-                      "maxLines": 1,
-                      "textAlign": "right",
+                      "type": "Container",
                       "width": "100%",
-                      "onMount": [
+                      "height": "16dp",
+                      "items": [
                         {
-                          "type": "AnimateItem",
-                          "componentId": "indicator3",
-                          "duration": 700,
-                          "repeatCount": 1000000,
-                          "repeatMode": "reverse",
-                          "value": [
+                          "type": "Text",
+                          "fontSize": "12dp",
+                          "color": "${((DS_PostAuto && DS_PostAuto.r3 && DS_PostAuto.r3.indicatorColor) ? DS_PostAuto.r3.indicatorColor : (payload.postauto.r3 ? payload.postauto.r3.indicatorColor : '#FFFFFF'))}",
+                          "fontWeight": "bold",
+                          "maxLines": 1,
+                          "textAlign": "right",
+                          "width": "100%",
+                          "position": "absolute",
+                          "right": 0,
+                          "top": 0,
+                          "text": "${((DS_PostAuto && DS_PostAuto.r3 && DS_PostAuto.r3.indicatorBlink) || (!DS_PostAuto && payload.postauto.r3 && payload.postauto.r3.indicatorBlink)) ? '' : ((DS_PostAuto && DS_PostAuto.r3 && DS_PostAuto.r3.indicatorText) ? DS_PostAuto.r3.indicatorText : (payload.postauto.r3 ? payload.postauto.r3.indicatorText : ''))}"
+                        },
+                        {
+                          "type": "Text",
+                          "fontSize": "12dp",
+                          "color": "${((DS_PostAuto && DS_PostAuto.r3 && DS_PostAuto.r3.indicatorColor) ? DS_PostAuto.r3.indicatorColor : (payload.postauto.r3 ? payload.postauto.r3.indicatorColor : '#FFFFFF'))}",
+                          "fontWeight": "bold",
+                          "maxLines": 1,
+                          "textAlign": "right",
+                          "width": "100%",
+                          "position": "absolute",
+                          "right": 0,
+                          "top": 0,
+                          "id": "indicator3",
+                          "text": "${((DS_PostAuto && DS_PostAuto.r3 && DS_PostAuto.r3.indicatorBlink) || (!DS_PostAuto && payload.postauto.r3 && payload.postauto.r3.indicatorBlink)) ? ((DS_PostAuto && DS_PostAuto.r3 && DS_PostAuto.r3.indicatorText) ? DS_PostAuto.r3.indicatorText : (payload.postauto.r3 ? payload.postauto.r3.indicatorText : '')) : ''}",
+                          "onMount": [
                             {
-                              "property": "opacity",
-                              "from": 0.15,
-                              "to": 1
+                              "type": "AnimateItem",
+                              "componentId": "indicator3",
+                              "duration": 700,
+                              "repeatCount": 1000000,
+                              "repeatMode": "reverse",
+                              "value": [
+                                {
+                                  "property": "opacity",
+                                  "from": 0.1,
+                                  "to": 1
+                                }
+                              ],
+                              "sequencer": "anim_indicator3"
                             }
-                          ],
-                          "sequencer": "anim_indicator3"
+                          ]
                         }
                       ]
                     }
@@ -623,42 +656,53 @@
                       "width": "100%"
                     },
                     {
-                      "type": "Text",
-                      "when": "${!((DS_PostAuto && DS_PostAuto.r4 && DS_PostAuto.r4.indicatorBlink) || (!DS_PostAuto && payload.postauto.r4.indicatorBlink))}",
-                      "text": "${DS_PostAuto && DS_PostAuto.r4.indicatorText ? DS_PostAuto.r4.indicatorText : payload.postauto.r4.indicatorText}",
-                      "fontSize": "12dp",
-                      "color": "${DS_PostAuto && DS_PostAuto.r4.indicatorColor ? DS_PostAuto.r4.indicatorColor : payload.postauto.r4.indicatorColor}",
-                      "fontWeight": "bold",
-                      "maxLines": 1,
-                      "textAlign": "right",
-                      "width": "100%"
-                    },
-                    {
-                      "type": "Text",
-                      "when": "${(DS_PostAuto && DS_PostAuto.r4 && DS_PostAuto.r4.indicatorBlink) || (!DS_PostAuto && payload.postauto.r4.indicatorBlink)}",
-                      "id": "indicator4",
-                      "text": "${DS_PostAuto && DS_PostAuto.r4.indicatorText ? DS_PostAuto.r4.indicatorText : payload.postauto.r4.indicatorText}",
-                      "fontSize": "12dp",
-                      "color": "${DS_PostAuto && DS_PostAuto.r4.indicatorColor ? DS_PostAuto.r4.indicatorColor : payload.postauto.r4.indicatorColor}",
-                      "fontWeight": "bold",
-                      "maxLines": 1,
-                      "textAlign": "right",
+                      "type": "Container",
                       "width": "100%",
-                      "onMount": [
+                      "height": "16dp",
+                      "items": [
                         {
-                          "type": "AnimateItem",
-                          "componentId": "indicator4",
-                          "duration": 700,
-                          "repeatCount": 1000000,
-                          "repeatMode": "reverse",
-                          "value": [
+                          "type": "Text",
+                          "fontSize": "12dp",
+                          "color": "${((DS_PostAuto && DS_PostAuto.r4 && DS_PostAuto.r4.indicatorColor) ? DS_PostAuto.r4.indicatorColor : (payload.postauto.r4 ? payload.postauto.r4.indicatorColor : '#FFFFFF'))}",
+                          "fontWeight": "bold",
+                          "maxLines": 1,
+                          "textAlign": "right",
+                          "width": "100%",
+                          "position": "absolute",
+                          "right": 0,
+                          "top": 0,
+                          "text": "${((DS_PostAuto && DS_PostAuto.r4 && DS_PostAuto.r4.indicatorBlink) || (!DS_PostAuto && payload.postauto.r4 && payload.postauto.r4.indicatorBlink)) ? '' : ((DS_PostAuto && DS_PostAuto.r4 && DS_PostAuto.r4.indicatorText) ? DS_PostAuto.r4.indicatorText : (payload.postauto.r4 ? payload.postauto.r4.indicatorText : ''))}"
+                        },
+                        {
+                          "type": "Text",
+                          "fontSize": "12dp",
+                          "color": "${((DS_PostAuto && DS_PostAuto.r4 && DS_PostAuto.r4.indicatorColor) ? DS_PostAuto.r4.indicatorColor : (payload.postauto.r4 ? payload.postauto.r4.indicatorColor : '#FFFFFF'))}",
+                          "fontWeight": "bold",
+                          "maxLines": 1,
+                          "textAlign": "right",
+                          "width": "100%",
+                          "position": "absolute",
+                          "right": 0,
+                          "top": 0,
+                          "id": "indicator4",
+                          "text": "${((DS_PostAuto && DS_PostAuto.r4 && DS_PostAuto.r4.indicatorBlink) || (!DS_PostAuto && payload.postauto.r4 && payload.postauto.r4.indicatorBlink)) ? ((DS_PostAuto && DS_PostAuto.r4 && DS_PostAuto.r4.indicatorText) ? DS_PostAuto.r4.indicatorText : (payload.postauto.r4 ? payload.postauto.r4.indicatorText : '')) : ''}",
+                          "onMount": [
                             {
-                              "property": "opacity",
-                              "from": 0.15,
-                              "to": 1
+                              "type": "AnimateItem",
+                              "componentId": "indicator4",
+                              "duration": 700,
+                              "repeatCount": 1000000,
+                              "repeatMode": "reverse",
+                              "value": [
+                                {
+                                  "property": "opacity",
+                                  "from": 0.1,
+                                  "to": 1
+                                }
+                              ],
+                              "sequencer": "anim_indicator4"
                             }
-                          ],
-                          "sequencer": "anim_indicator4"
+                          ]
                         }
                       ]
                     }
@@ -764,42 +808,53 @@
                       "width": "100%"
                     },
                     {
-                      "type": "Text",
-                      "when": "${!((DS_PostAuto && DS_PostAuto.r5 && DS_PostAuto.r5.indicatorBlink) || (!DS_PostAuto && payload.postauto.r5.indicatorBlink))}",
-                      "text": "${DS_PostAuto && DS_PostAuto.r5.indicatorText ? DS_PostAuto.r5.indicatorText : payload.postauto.r5.indicatorText}",
-                      "fontSize": "12dp",
-                      "color": "${DS_PostAuto && DS_PostAuto.r5.indicatorColor ? DS_PostAuto.r5.indicatorColor : payload.postauto.r5.indicatorColor}",
-                      "fontWeight": "bold",
-                      "maxLines": 1,
-                      "textAlign": "right",
-                      "width": "100%"
-                    },
-                    {
-                      "type": "Text",
-                      "when": "${(DS_PostAuto && DS_PostAuto.r5 && DS_PostAuto.r5.indicatorBlink) || (!DS_PostAuto && payload.postauto.r5.indicatorBlink)}",
-                      "id": "indicator5",
-                      "text": "${DS_PostAuto && DS_PostAuto.r5.indicatorText ? DS_PostAuto.r5.indicatorText : payload.postauto.r5.indicatorText}",
-                      "fontSize": "12dp",
-                      "color": "${DS_PostAuto && DS_PostAuto.r5.indicatorColor ? DS_PostAuto.r5.indicatorColor : payload.postauto.r5.indicatorColor}",
-                      "fontWeight": "bold",
-                      "maxLines": 1,
-                      "textAlign": "right",
+                      "type": "Container",
                       "width": "100%",
-                      "onMount": [
+                      "height": "16dp",
+                      "items": [
                         {
-                          "type": "AnimateItem",
-                          "componentId": "indicator5",
-                          "duration": 700,
-                          "repeatCount": 1000000,
-                          "repeatMode": "reverse",
-                          "value": [
+                          "type": "Text",
+                          "fontSize": "12dp",
+                          "color": "${((DS_PostAuto && DS_PostAuto.r5 && DS_PostAuto.r5.indicatorColor) ? DS_PostAuto.r5.indicatorColor : (payload.postauto.r5 ? payload.postauto.r5.indicatorColor : '#FFFFFF'))}",
+                          "fontWeight": "bold",
+                          "maxLines": 1,
+                          "textAlign": "right",
+                          "width": "100%",
+                          "position": "absolute",
+                          "right": 0,
+                          "top": 0,
+                          "text": "${((DS_PostAuto && DS_PostAuto.r5 && DS_PostAuto.r5.indicatorBlink) || (!DS_PostAuto && payload.postauto.r5 && payload.postauto.r5.indicatorBlink)) ? '' : ((DS_PostAuto && DS_PostAuto.r5 && DS_PostAuto.r5.indicatorText) ? DS_PostAuto.r5.indicatorText : (payload.postauto.r5 ? payload.postauto.r5.indicatorText : ''))}"
+                        },
+                        {
+                          "type": "Text",
+                          "fontSize": "12dp",
+                          "color": "${((DS_PostAuto && DS_PostAuto.r5 && DS_PostAuto.r5.indicatorColor) ? DS_PostAuto.r5.indicatorColor : (payload.postauto.r5 ? payload.postauto.r5.indicatorColor : '#FFFFFF'))}",
+                          "fontWeight": "bold",
+                          "maxLines": 1,
+                          "textAlign": "right",
+                          "width": "100%",
+                          "position": "absolute",
+                          "right": 0,
+                          "top": 0,
+                          "id": "indicator5",
+                          "text": "${((DS_PostAuto && DS_PostAuto.r5 && DS_PostAuto.r5.indicatorBlink) || (!DS_PostAuto && payload.postauto.r5 && payload.postauto.r5.indicatorBlink)) ? ((DS_PostAuto && DS_PostAuto.r5 && DS_PostAuto.r5.indicatorText) ? DS_PostAuto.r5.indicatorText : (payload.postauto.r5 ? payload.postauto.r5.indicatorText : '')) : ''}",
+                          "onMount": [
                             {
-                              "property": "opacity",
-                              "from": 0.15,
-                              "to": 1
+                              "type": "AnimateItem",
+                              "componentId": "indicator5",
+                              "duration": 700,
+                              "repeatCount": 1000000,
+                              "repeatMode": "reverse",
+                              "value": [
+                                {
+                                  "property": "opacity",
+                                  "from": 0.1,
+                                  "to": 1
+                                }
+                              ],
+                              "sequencer": "anim_indicator5"
                             }
-                          ],
-                          "sequencer": "anim_indicator5"
+                          ]
                         }
                       ]
                     }
